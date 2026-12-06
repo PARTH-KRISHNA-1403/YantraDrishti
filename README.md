@@ -10,12 +10,12 @@ A locally runnable industrial AI decision-support platform (**Equipment Monitor 
 
 ```mermaid
 flowchart LR
-    Stream["Sensor Stream / Demo/realtime_generator.py\n(Raw Telemetry @ 1s + Scenario Menu)"] -->|POST /api/machines/{id}/ingest| API["FastAPI Backend\n(backend/app/main.py)"]
-    API --> Norm["Raw-to-[0,1] Normalizer\n(ml/preprocess.py)"]
-    Norm --> ML["ML Inference Service\n(Random Forest + Isolation Forest)"]
-    API --> DB["SQLite (SQLAlchemy)\nAlerts & Maintenance Notes"]
-    API --> LLM["Grounded AI Operations Copilot\n(Optional OpenAI/Anthropic + Fallback)"]
-    UI["React + Vite + Tailwind + Chart.js\n(frontend/)"] <-->|/api/* proxy| API
+    Stream["Sensor Stream - Demo/realtime_generator.py (1s + Scenario Menu)"] -->|"POST /api/machines/id/ingest"| API["FastAPI Backend (backend/app/main.py)"]
+    API --> Norm["Raw-to-Unit Normalizer (ml/preprocess.py)"]
+    Norm --> ML["ML Inference Service (Random Forest + Isolation Forest)"]
+    API --> DB["SQLite / SQLAlchemy (Alerts & Maintenance Notes)"]
+    API --> LLM["Grounded AI Operations Copilot (Optional OpenAI/Anthropic + Fallback)"]
+    UI["React + Vite + Tailwind + Chart.js (frontend)"] <-->|"REST API proxy"| API
 ```
 
 ### Core Capabilities
