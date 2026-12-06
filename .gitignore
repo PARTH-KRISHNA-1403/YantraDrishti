@@ -16,7 +16,6 @@ backend/.env
 *.sqlite3
 
 # Raw datasets & large ML artifacts (regenerate via ml/ scripts)
-data
 ml/artifacts/*.joblib
 
 # Node / Frontend
