@@ -1,0 +1,30 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & secrets
+.env
+backend/.env
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw datasets & large ML artifacts (regenerate via ml/ scripts)
+data
+ml/artifacts/*.joblib
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

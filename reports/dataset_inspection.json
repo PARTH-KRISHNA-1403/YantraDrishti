@@ -1,0 +1,97 @@
+{
+  "dataset_path": "data\\raw\\cwru_normal_baseline_prepared-v2.csv",
+  "row_count": 8000,
+  "column_count": 7,
+  "columns": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Type",
+    "Machine failure"
+  ],
+  "extra_columns": [],
+  "dtypes": {
+    "Air temperature [K]": "float64",
+    "Process temperature [K]": "float64",
+    "Rotational speed [rpm]": "float64",
+    "Torque [Nm]": "float64",
+    "Tool wear [min]": "float64",
+    "Type": "object",
+    "Machine failure": "int64"
+  },
+  "missing_values": {
+    "Air temperature [K]": 0,
+    "Process temperature [K]": 0,
+    "Rotational speed [rpm]": 0,
+    "Torque [Nm]": 0,
+    "Tool wear [min]": 0,
+    "Type": 0,
+    "Machine failure": 0
+  },
+  "duplicate_rows": 3,
+  "product_type_counts": {
+    "L": 4016,
+    "M": 2370,
+    "H": 1614
+  },
+  "target_column": "Machine failure",
+  "target_distribution": {
+    "0": 7728,
+    "1": 272
+  },
+  "failure_rate_pct": 3.4,
+  "numeric_feature_summary": {
+    "Air temperature [K]": {
+      "count": 8000.0,
+      "mean": 0.4659,
+      "std": 0.1377,
+      "min": 0.0,
+      "25%": 0.3727,
+      "50%": 0.4636,
+      "75%": 0.5636,
+      "max": 1.0
+    },
+    "Process temperature [K]": {
+      "count": 8000.0,
+      "mean": 0.4677,
+      "std": 0.136,
+      "min": 0.0,
+      "25%": 0.3759,
+      "50%": 0.4662,
+      "75%": 0.5564,
+      "max": 1.0
+    },
+    "Rotational speed [rpm]": {
+      "count": 8000.0,
+      "mean": 0.4741,
+      "std": 0.2952,
+      "min": 0.0,
+      "25%": 0.2147,
+      "50%": 0.453,
+      "75%": 0.7088,
+      "max": 1.0
+    },
+    "Torque [Nm]": {
+      "count": 8000.0,
+      "mean": 0.4936,
+      "std": 0.3709,
+      "min": 0.0,
+      "25%": 0.2417,
+      "50%": 0.4891,
+      "75%": 0.7419,
+      "max": 1.0
+    },
+    "Tool wear [min]": {
+      "count": 8000.0,
+      "mean": 0.5005,
+      "std": 0.2911,
+      "min": 0.0,
+      "25%": 0.249,
+      "50%": 0.498,
+      "75%": 0.755,
+      "max": 1.0
+    }
+  }
+}

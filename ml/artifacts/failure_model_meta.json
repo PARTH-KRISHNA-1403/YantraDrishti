@@ -1,0 +1,42 @@
+{
+  "model_name": "cwru_random_forest_failure_classifier",
+  "model_version": "2.0.0",
+  "trained_at_utc": "2026-12-05T14:44:36.391517+00:00",
+  "random_state": 42,
+  "train_rows": 6400,
+  "train_positive_count": 218,
+  "features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Type"
+  ],
+  "numeric_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "categorical_features": [
+    "Type"
+  ],
+  "excluded_leakage_and_id_columns": [
+    "UDI",
+    "Product ID",
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "class_weight": "balanced",
+  "risk_band_thresholds": {
+    "low_max": 0.25,
+    "medium_max": 0.6
+  },
+  "disclaimer": "Dataset-trained failure-risk estimate on synthetic UCI AI4I 2020 data; not a calibrated real-world probability or breakdown guarantee."
+}

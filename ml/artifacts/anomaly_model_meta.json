@@ -1,0 +1,19 @@
+{
+  "model_name": "cwru_isolation_forest_anomaly_detector",
+  "model_version": "2.0.0",
+  "trained_at_utc": "2026-12-05T14:44:41.737609+00:00",
+  "random_state": 42,
+  "normal_subset_definition": "Training-split rows where Machine failure == 0. Note: absence of the dataset failure label is a practical baseline, not a guarantee that every row represents ideal operation.",
+  "train_normal_rows": 6182,
+  "feature_order": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "contamination": 0.035,
+  "score_threshold": 0.0,
+  "score_direction_and_interpretation": "Uses scikit-learn decision_function: negative values (< 0.0) indicate anomalous operating conditions (predict == -1); values >= 0.0 indicate inliers/normal operating conditions (predict == 1). Lower scores are more anomalous.",
+  "disclaimer": "Anomaly detection flags unusual sensor combinations relative to training baselines; not every anomaly is a machine failure and not every failure will be flagged."
+}

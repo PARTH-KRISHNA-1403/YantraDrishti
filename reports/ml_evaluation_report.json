@@ -1,0 +1,165 @@
+{
+  "generated_at_utc": "2026-12-06T14:02:15.065354+00:00",
+  "dataset": "CWRU Normal Baseline Prepared v2 (held-out 20% stratified test split)",
+  "random_forest_classifier": {
+    "test_rows": 1600,
+    "test_positive_count": 54,
+    "accuracy": 0.985,
+    "precision": 0.7027,
+    "recall": 0.963,
+    "f1_score": 0.8125,
+    "pr_auc": 0.806,
+    "roc_auc": 0.9938,
+    "confusion_matrix": {
+      "tn": 1524,
+      "fp": 22,
+      "fn": 2,
+      "tp": 52
+    }
+  },
+  "isolation_forest_anomaly_detector": {
+    "test_rows": 1600,
+    "overall_anomaly_rate_pct": 4.0,
+    "anomaly_rate_on_non_failure_pct": 3.75,
+    "anomaly_rate_on_failure_pct": 11.11,
+    "score_quantiles": {
+      "min": -0.0879,
+      "p05": 0.0048,
+      "median": 0.0936,
+      "p95": 0.1402,
+      "max": 0.1588
+    }
+  },
+  "scenario_smoke_checks": [
+    {
+      "scenario": "Normal baseline",
+      "readings": {
+        "Type": "M",
+        "Air temperature [K]": 299.5,
+        "Process temperature [K]": 309.5,
+        "Rotational speed [rpm]": 1520.0,
+        "Torque [Nm]": 40.0,
+        "Tool wear [min]": 60.0
+      },
+      "failure_classifier": {
+        "predicted_class": 0,
+        "failure_risk_score": 0.0229,
+        "risk_band": "low",
+        "model_name": "cwru_random_forest_failure_classifier",
+        "model_version": "2.0.0",
+        "estimate_label": "dataset-trained failure-risk estimate"
+      },
+      "anomaly_detector": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0968,
+        "score_threshold": 0.0,
+        "model_name": "cwru_isolation_forest_anomaly_detector",
+        "model_version": "2.0.0"
+      }
+    },
+    {
+      "scenario": "Gradual temperature increase",
+      "readings": {
+        "Type": "M",
+        "Air temperature [K]": 304.2,
+        "Process temperature [K]": 313.6,
+        "Rotational speed [rpm]": 1480.0,
+        "Torque [Nm]": 45.0,
+        "Tool wear [min]": 110.0
+      },
+      "failure_classifier": {
+        "predicted_class": 0,
+        "failure_risk_score": 0.0496,
+        "risk_band": "low",
+        "model_name": "cwru_random_forest_failure_classifier",
+        "model_version": "2.0.0",
+        "estimate_label": "dataset-trained failure-risk estimate"
+      },
+      "anomaly_detector": {
+        "is_anomaly": true,
+        "anomaly_score": -0.0541,
+        "score_threshold": 0.0,
+        "model_name": "cwru_isolation_forest_anomaly_detector",
+        "model_version": "2.0.0"
+      }
+    },
+    {
+      "scenario": "Abnormal torque / low RPM",
+      "readings": {
+        "Type": "L",
+        "Air temperature [K]": 300.0,
+        "Process temperature [K]": 310.0,
+        "Rotational speed [rpm]": 1210.0,
+        "Torque [Nm]": 72.0,
+        "Tool wear [min]": 140.0
+      },
+      "failure_classifier": {
+        "predicted_class": 0,
+        "failure_risk_score": 0.0,
+        "risk_band": "low",
+        "model_name": "cwru_random_forest_failure_classifier",
+        "model_version": "2.0.0",
+        "estimate_label": "dataset-trained failure-risk estimate"
+      },
+      "anomaly_detector": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0723,
+        "score_threshold": 0.0,
+        "model_name": "cwru_isolation_forest_anomaly_detector",
+        "model_version": "2.0.0"
+      }
+    },
+    {
+      "scenario": "High tool wear",
+      "readings": {
+        "Type": "L",
+        "Air temperature [K]": 300.5,
+        "Process temperature [K]": 310.2,
+        "Rotational speed [rpm]": 1450.0,
+        "Torque [Nm]": 48.0,
+        "Tool wear [min]": 242.0
+      },
+      "failure_classifier": {
+        "predicted_class": 0,
+        "failure_risk_score": 0.4482,
+        "risk_band": "medium",
+        "model_name": "cwru_random_forest_failure_classifier",
+        "model_version": "2.0.0",
+        "estimate_label": "dataset-trained failure-risk estimate"
+      },
+      "anomaly_detector": {
+        "is_anomaly": false,
+        "anomaly_score": 0.0543,
+        "score_threshold": 0.0,
+        "model_name": "cwru_isolation_forest_anomaly_detector",
+        "model_version": "2.0.0"
+      }
+    },
+    {
+      "scenario": "Combined abnormal scenario",
+      "readings": {
+        "Type": "L",
+        "Air temperature [K]": 304.4,
+        "Process temperature [K]": 313.8,
+        "Rotational speed [rpm]": 1200.0,
+        "Torque [Nm]": 74.5,
+        "Tool wear [min]": 245.0
+      },
+      "failure_classifier": {
+        "predicted_class": 1,
+        "failure_risk_score": 0.8087,
+        "risk_band": "high",
+        "model_name": "cwru_random_forest_failure_classifier",
+        "model_version": "2.0.0",
+        "estimate_label": "dataset-trained failure-risk estimate"
+      },
+      "anomaly_detector": {
+        "is_anomaly": true,
+        "anomaly_score": -0.1065,
+        "score_threshold": 0.0,
+        "model_name": "cwru_isolation_forest_anomaly_detector",
+        "model_version": "2.0.0"
+      }
+    }
+  ]
+}
